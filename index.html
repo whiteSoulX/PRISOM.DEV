@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Prisom Halder — AI Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #18181f;
+    --card: #1c1c24;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #f0efe8;
+    --muted: #7a7985;
+    --accent: #c8f55a;
+    --accent2: #7c6ff7;
+    --accent3: #f5824a;
+    --accent4: #4acef5;
+    --font-display: 'Syne', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --font-serif: 'Instrument Serif', serif;
+    --r: 12px;
+    --r2: 20px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-display);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 16px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-size: 15px; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--accent); text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 13px;
+    font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--accent); color: #0a0a0f; padding: 8px 20px;
+    border-radius: 100px; font-size: 13px; font-weight: 700;
+    text-decoration: none; letter-spacing: 0.04em;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .nav-cta:hover { transform: translateY(-1px); opacity: 0.9; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 40px 80px;
+    position: relative; z-index: 1;
+  }
+  .hero-grid {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 400px; gap: 80px; align-items: center;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(200,245,90,0.1); border: 1px solid rgba(200,245,90,0.2);
+    color: var(--accent); padding: 6px 14px; border-radius: 100px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+  .hero h1 {
+    font-size: clamp(52px, 7vw, 88px);
+    font-weight: 800; line-height: 0.95;
+    letter-spacing: -0.03em; margin-bottom: 12px;
+  }
+  .hero h1 em { font-style: italic; font-family: var(--font-serif); color: var(--accent); }
+  .hero-sub {
+    font-size: 18px; color: var(--muted); line-height: 1.6;
+    max-width: 520px; margin: 24px 0 40px;
+    font-weight: 400;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: #0a0a0f;
+    padding: 14px 28px; border-radius: 100px;
+    font-size: 14px; font-weight: 700; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200,245,90,0.25); }
+  .btn-outline {
+    border: 1px solid var(--border2); color: var(--text);
+    padding: 14px 28px; border-radius: 100px;
+    font-size: 14px; font-weight: 600; text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--muted); background: var(--bg3); }
+
+  /* HERO CARD */
+  .hero-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r2);
+    padding: 28px;
+    position: relative; overflow: hidden;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent), var(--accent4));
+  }
+  .hero-card-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 20px;
+  }
+  .progress-track { margin-bottom: 16px; }
+  .progress-label {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 8px;
+  }
+  .progress-label span:first-child { font-size: 13px; font-weight: 600; }
+  .progress-label span:last-child { font-size: 11px; font-family: var(--font-mono); color: var(--muted); }
+  .progress-bar {
+    height: 6px; background: var(--bg3); border-radius: 100px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 100px;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .fill-green { background: var(--accent); }
+  .fill-purple { background: var(--accent2); }
+  .fill-orange { background: var(--accent3); }
+  .fill-blue { background: var(--accent4); }
+  .hero-day-counter {
+    margin-top: 20px; padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .day-num {
+    font-size: 36px; font-weight: 800; color: var(--accent);
+    font-family: var(--font-mono); letter-spacing: -0.05em;
+  }
+  .day-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .day-goal { font-size: 13px; font-weight: 600; color: var(--text); text-align: right; max-width: 160px; }
+
+  /* SECTION WRAPPER */
+  section { padding: 100px 40px; position: relative; z-index: 1; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before { content: '//'; font-family: var(--font-mono); }
+  .section-title {
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800; line-height: 1.05; letter-spacing: -0.03em;
+    margin-bottom: 60px;
+  }
+  .section-title em { font-style: italic; font-family: var(--font-serif); color: var(--muted); }
+
+  /* ROADMAP */
+  #roadmap { background: var(--bg2); }
+  .roadmap-intro {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 60px;
+  }
+  .roadmap-intro p { font-size: 16px; color: var(--muted); line-height: 1.7; }
+  .roadmap-intro strong { color: var(--text); }
+  .week-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .week-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--r2); padding: 28px; position: relative; overflow: hidden;
+    cursor: pointer; transition: border-color 0.2s, transform 0.2s;
+  }
+  .week-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+  .week-card.active { border-color: rgba(200,245,90,0.3); }
+  .week-badge {
+    display: inline-block; padding: 4px 12px; border-radius: 100px;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .badge-1 { background: rgba(200,245,90,0.12); color: var(--accent); }
+  .badge-2 { background: rgba(124,111,247,0.15); color: var(--accent2); }
+  .badge-3 { background: rgba(245,130,74,0.15); color: var(--accent3); }
+  .week-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .week-card .week-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+  .day-list { list-style: none; }
+  .day-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 13px; color: var(--muted); padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.4;
+  }
+  .day-list li:last-child { border-bottom: none; }
+  .day-list li .day-num-badge {
+    flex-shrink: 0; width: 24px; height: 20px;
+    background: var(--bg3); border-radius: 4px;
+    font-size: 10px; font-family: var(--font-mono); font-weight: 400;
+    color: var(--muted); display: flex; align-items: center; justify-content: center;
+  }
+  .day-list li.done { color: var(--text); }
+  .day-list li.done .day-num-badge { background: rgba(200,245,90,0.15); color: var(--accent); }
+  .day-list li .day-task { flex: 1; }
+  .day-check {
+    width: 16px; height: 16px; border: 1px solid var(--border2);
+    border-radius: 4px; flex-shrink: 0; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s, border-color 0.15s;
+    margin-top: 2px;
+  }
+  .day-check.checked { background: var(--accent); border-color: var(--accent); }
+  .day-check.checked::after { content: '✓'; font-size: 10px; color: #0a0a0f; }
+  .week-footer {
+    margin-top: 20px; padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--muted); font-family: var(--font-mono);
+  }
+  .deliverable-tag {
+    display: inline-block; padding: 3px 10px; border-radius: 100px;
+    font-size: 11px; font-weight: 600; margin-top: 8px;
+  }
+  .dtag-1 { background: rgba(200,245,90,0.1); color: var(--accent); }
+  .dtag-2 { background: rgba(124,111,247,0.12); color: var(--accent2); }
+  .dtag-3 { background: rgba(245,130,74,0.12); color: var(--accent3); }
+
+  /* SKILLS */
+  #skills { background: var(--bg); }
+  .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .skill-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 20px;
+    transition: border-color 0.2s;
+  }
+  .skill-card:hover { border-color: var(--border2); }
+  .skill-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; margin-bottom: 12px;
+  }
+  .skill-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .skill-card p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .skill-level {
+    display: flex; gap: 4px; margin-top: 12px;
+  }
+  .skill-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--border2);
+  }
+  .skill-dot.on { background: var(--accent); }
+  .skill-dot.on.purple { background: var(--accent2); }
+  .skill-dot.on.orange { background: var(--accent3); }
+  .skill-dot.on.blue { background: var(--accent4); }
+
+  /* PROJECTS */
+  #projects { background: var(--bg2); }
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .project-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--r2); overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .project-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+  .project-card.coming-soon { opacity: 0.5; cursor: default; }
+  .project-card.coming-soon:hover { transform: none; border-color: var(--border); }
+  .project-thumb {
+    height: 180px; display: flex; align-items: center; justify-content: center;
+    font-size: 48px; position: relative; overflow: hidden;
+  }
+  .thumb-1 { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+  .thumb-2 { background: linear-gradient(135deg, #0f1923, #1a2a1a); }
+  .thumb-3 { background: linear-gradient(135deg, #1a0f1e, #2a1a20); }
+  .thumb-4 { background: linear-gradient(135deg, #0f1a1e, #1a1520); }
+  .project-thumb-label {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(0,0,0,0.6); padding: 4px 10px; border-radius: 100px;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .tl-live { color: var(--accent); }
+  .tl-wip { color: var(--accent3); }
+  .tl-soon { color: var(--muted); }
+  .project-body { padding: 24px; }
+  .project-body h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .project-body p { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ptag {
+    padding: 4px 10px; border-radius: 100px;
+    font-size: 11px; font-weight: 600; background: var(--bg3);
+    color: var(--muted); border: 1px solid var(--border);
+  }
+
+  /* FIVERR SECTION */
+  #fiverr { background: var(--bg); }
+  .fiverr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .fiverr-packages { display: flex; flex-direction: column; gap: 16px; }
+  .package-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 20px; position: relative;
+  }
+  .package-card.featured { border-color: rgba(200,245,90,0.25); }
+  .package-card.featured::before {
+    content: 'LAUNCH PLAN';
+    position: absolute; top: -10px; left: 20px;
+    background: var(--accent); color: #0a0a0f;
+    font-size: 9px; font-weight: 700; letter-spacing: 0.1em;
+    padding: 3px 10px; border-radius: 100px;
+  }
+  .package-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+  .package-header h4 { font-size: 16px; font-weight: 700; }
+  .package-price { font-size: 20px; font-weight: 800; color: var(--accent); font-family: var(--font-mono); }
+  .package-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+  .package-features { list-style: none; }
+  .package-features li { font-size: 12px; color: var(--muted); padding: 4px 0; display: flex; gap: 8px; }
+  .package-features li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+  .fiverr-checklist { }
+  .checklist-title { font-size: 16px; font-weight: 700; margin-bottom: 20px; }
+  .checklist-item {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 16px 0; border-bottom: 1px solid var(--border);
+  }
+  .checklist-item:last-child { border-bottom: none; }
+  .ci-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--bg3); border: 1px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-family: var(--font-mono); color: var(--muted);
+    flex-shrink: 0;
+  }
+  .ci-body h5 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .ci-body p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* ABOUT / CONTACT */
+  #contact { background: var(--bg2); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+  .about-text p { font-size: 16px; color: var(--muted); line-height: 1.8; margin-bottom: 16px; }
+  .about-text strong { color: var(--text); }
+  .contact-links { display: flex; flex-direction: column; gap: 16px; }
+  .contact-link {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px; border: 1px solid var(--border);
+    border-radius: var(--r); text-decoration: none; color: var(--text);
+    background: var(--card); transition: border-color 0.2s, transform 0.2s;
+  }
+  .contact-link:hover { border-color: var(--border2); transform: translateX(4px); }
+  .contact-link-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .contact-link-body h5 { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+  .contact-link-body p { font-size: 12px; color: var(--muted); }
+  .contact-link .arrow {
+    margin-left: auto; color: var(--muted); font-size: 18px; transition: transform 0.2s;
+  }
+  .contact-link:hover .arrow { transform: translateX(3px); }
+
+  /* FOOTER */
+  footer {
+    padding: 40px; background: var(--bg);
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: var(--muted);
+    position: relative; z-index: 1;
+  }
+  footer .mono { font-family: var(--font-mono); }
+
+  /* OVERALL PROGRESS BAR */
+  .overall-progress {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--r2); padding: 28px; margin-bottom: 40px;
+  }
+  .op-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .op-header h3 { font-size: 18px; font-weight: 700; }
+  .op-header .op-pct { font-size: 36px; font-weight: 800; color: var(--accent); font-family: var(--font-mono); }
+  .op-bar { height: 10px; background: var(--bg3); border-radius: 100px; overflow: hidden; }
+  .op-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); border-radius: 100px; transition: width 1s ease; }
+  .op-labels { display: flex; justify-content: space-between; margin-top: 10px; font-size: 11px; color: var(--muted); font-family: var(--font-mono); }
+
+  /* MOBILE NAV */
+  .nav-hamburger { display: none; background: none; border: none; color: var(--text); font-size: 24px; cursor: pointer; }
+  .mobile-nav-open .nav-links { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg2); padding: 20px 40px; border-bottom: 1px solid var(--border); }
+
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(20px); animation: fadeIn 0.6s ease forwards; }
+  @keyframes fadeIn { to { opacity: 1; transform: none; } }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+
+  /* SCROLL GLOW */
+  .glow-orb {
+    position: fixed; border-radius: 50%; filter: blur(120px);
+    pointer-events: none; z-index: 0;
+  }
+  .orb1 { width: 500px; height: 500px; top: -100px; right: -100px; background: rgba(124,111,247,0.08); }
+  .orb2 { width: 400px; height: 400px; bottom: 0; left: -100px; background: rgba(200,245,90,0.05); }
+
+  @media (max-width: 900px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: block; }
+    .hero { padding: 100px 20px 60px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    section { padding: 70px 20px; }
+    .week-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .projects-grid { grid-template-columns: 1fr; }
+    .fiverr-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .roadmap-intro { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="glow-orb orb1"></div>
+<div class="glow-orb orb2"></div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-logo">Prisom.dev</div>
+  <ul class="nav-links">
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#fiverr">Fiverr</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:prisomhalder2024@gmail.com" class="nav-cta">Hire Me</a>
+  <button class="nav-hamburger" onclick="toggleNav()">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-tag fade-in">Available for Projects · Bangladesh</div>
+      <h1 class="fade-in delay-1">AI<br><em>Developer</em><br>& Builder</h1>
+      <p class="hero-sub fade-in delay-2">
+        Building AI-powered web applications, SaaS platforms, and chatbots.
+        Currently on a <strong style="color:var(--text)">21-day intensive sprint</strong> to master AI/ML integration.
+      </p>
+      <div class="hero-actions fade-in delay-3">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#roadmap" class="btn-outline">See My Roadmap</a>
+      </div>
+    </div>
+    <div class="hero-card fade-in delay-4">
+      <div class="hero-card-label">21-Day Sprint Progress</div>
+      <div class="progress-track">
+        <div class="progress-label"><span>React & Next.js</span><span id="pct1">0%</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-green" id="bar1" style="width:0%"></div></div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-label"><span>AI API Integration</span><span id="pct2">0%</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-purple" id="bar2" style="width:0%"></div></div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-label"><span>LangChain & RAG</span><span id="pct3">0%</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-orange" id="bar3" style="width:0%"></div></div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-label"><span>Model Fine-tuning</span><span id="pct4">0%</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-blue" id="bar4" style="width:0%"></div></div>
+      </div>
+      <div class="hero-day-counter">
+        <div>
+          <div class="day-num" id="current-day">D-1</div>
+          <div class="day-label">Current Day</div>
+        </div>
+        <div class="day-goal" id="today-goal">Loading today's goal...</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="container">
+    <div class="section-label">Learning Plan</div>
+    <h2 class="section-title">21-Day <em>Sprint</em> to<br>AI SaaS Developer</h2>
+
+    <div class="overall-progress">
+      <div class="op-header">
+        <h3>Overall Completion</h3>
+        <div class="op-pct" id="overall-pct">0%</div>
+      </div>
+      <div class="op-bar"><div class="op-fill" id="op-fill" style="width:0%"></div></div>
+      <div class="op-labels">
+        <span>Day 1</span><span>Week 1 End</span><span>Week 2 End</span><span>Day 21 ✓</span>
+      </div>
+    </div>
+
+    <div class="roadmap-intro">
+      <p>
+        This is my <strong>live progress tracker</strong> for the 21-day sprint before launching my Fiverr AI SaaS service. 
+        Every checkbox is a real task. Every day I push new code to GitHub and tick off items.
+      </p>
+      <p>
+        Goal: <strong>React → Claude/OpenAI API → LangChain → Fine-tuning → 3 deployed projects → Fiverr launch.</strong>
+        No shortcuts. All deliverables are live deployed apps.
+      </p>
+    </div>
+
+    <div class="week-grid">
+
+      <!-- WEEK 1 -->
+      <div class="week-card active">
+        <div class="week-badge badge-1">Week 1 · Days 1–7</div>
+        <h3>React & AI APIs</h3>
+        <p class="week-sub">Foundation layer — build fast, ship daily</p>
+        <ul class="day-list" id="week1-list">
+          <li><div class="day-num-badge">D1</div><div class="day-task">React fundamentals — components, props, hooks</div><div class="day-check" onclick="toggleCheck(this)"></div></li>
+          <li><div class="day-num-badge">D2</div><div class="day-task">useState, useEffect, forms & state management</div><div class="day-check" onclick="toggleCheck(this)"></div></li>
+          <li><div class="day-num-badge">D3</div><div class="day-task">Next.js setup — routing, API routes, SSR basics</div><div class="day-check" onclick="toggleCheck(this)"></div></li>
+          <li><div class="day-num-badge">D4</div><div class="day-task">Anthropic Claude API — first chatbot in Python</div><div class="day-check" onclick="toggleCheck(this)"></div></li>
+          <li><div class="day-num-badge">D5</div><div class="day-task">OpenAI API — streaming responses, system prompts</div><div class="day-check" onclick="toggleCheck(this)"></div></li>
+          <li><div class="day-num-badge">D6</div><div class="day-task">Deploy chatbot to Vercel + custom domain</div><div class="day-check" onclick="toggleCheck(this)"></div></li>
+          <li><div class="day-num-badge">D7</div><div class="day-task">Review + polish + push to GitHub portfolio</div><div class="day-check" onclick="toggleCheck(this)"></div></li>
+        </ul>
+        <div class="week-footer">
+          Deliverable: <span class="deliverable-tag dtag-1">Live AI Chatbot App</span>
+        </div>
+      </div>
+
+      <!-- WEEK 2 -->
+      <div class="week-card">
+        <div class="week-badge badge-2">Week 2 · Days 8–14</div>
+        <h3>LangChain & RAG</h3>
+        <p class="week-sub">Advanced AI — memory, agents, document Q&A</p>
+        <ul class="day-list" id="week2-list">
+          <li><div class="day-num-badge">D8</div><div class="day-task">LangChain basics — chains, prompts, parsers</div><div class="day-check" onclick="toggleCheck(this)"></div></li>
+          <li><div class="day-num-badge">D9</div><div class="day-task">Vector databases — Pinecone / Chroma setup</div><div class="day-check" onclick="toggleCheck(this)"></div></li>
+          <li><div class="day-num-badge">D10</div><div class="day-task">RAG pipeline — PDF upload → embed → query</div><div class="day-check" onclick="toggleCheck(this)"></div></li>
+          <li><div class="day-num-badge">D11</div><div class="day-task">LangChain Agents — tools, web search integration</div><div class="day-check" onclick="toggleCheck(this)"></div></li>
+          <li><div class="day-num-badge">D12</div><div class="day-task">Build AI SaaS UI — dashboard, auth, Stripe</div><div class="day-check" onclick="toggleCheck(this)"></div></li>
+          <li><div class="day-num-badge">D13</div><div class="day-task">Desktop app wrapper with Electron.js</div><div class="day-check" onclick="toggleCheck(this)"></div></li>
+          <li><div class="day-num-badge">D14</div><div class="day-task">Deploy full-stack AI app — review + document</div><div class="day-check" onclick="toggleCheck(this)"></div></li>
+        </ul>
+        <div class="week-footer">
+          Deliverable: <span class="deliverable-tag dtag-2">RAG Document Q&A SaaS</span>
+        </div>
+      </div>
+
+      <!-- WEEK 3 -->
+      <div class="week-card">
+        <div class="week-badge badge-3">Week 3 · Days 15–21</div>
+        <h3>Fine-tuning & Launch</h3>
+        <p class="week-sub">Polish, specialize, ship to Fiverr</p>
+        <ul class="day-list" id="week3-list">
+          <li><div class="day-num-badge">D15</div><div class="day-task">Hugging Face — model loading, inference basics</div><div class="day-check" onclick="toggleCheck(this)"></div></li>
+          <li><div class="day-num-badge">D16</div><div class="day-task">LoRA fine-tuning on a small custom dataset</div><div class="day-check" onclick="toggleCheck(this)"></div></li>
+          <li><div class="day-num-badge">D17</div><div class="day-task">Deploy fine-tuned model to HuggingFace Spaces</div><div class="day-check" onclick="toggleCheck(this)"></div></li>
+          <li><div class="day-num-badge">D18</div><div class="day-task">Enterprise SaaS UI — multi-tenant, role auth</div><div class="day-check" onclick="toggleCheck(this)"></div></li>
+          <li><div class="day-num-badge">D19</div><div class="day-task">Build Fiverr gig assets — demo video, thumbnails</div><div class="day-check" onclick="toggleCheck(this)"></div></li>
+          <li><div class="day-num-badge">D20</div><div class="day-task">Update portfolio with all 3 live projects</div><div class="day-check" onclick="toggleCheck(this)"></div></li>
+          <li><div class="day-num-badge">D21</div><div class="day-task">🚀 Publish Fiverr gig — go live!</div><div class="day-check" onclick="toggleCheck(this)"></div></li>
+        </ul>
+        <div class="week-footer">
+          Deliverable: <span class="deliverable-tag dtag-3">Fiverr AI SaaS Gig Live</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">Tech Stack</div>
+    <h2 class="section-title">What I <em>Build</em> With</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">⚛️</div>
+        <h4>React / Next.js</h4>
+        <p>Full-stack web apps with modern React patterns and server-side rendering</p>
+        <div class="skill-level">
+          <div class="skill-dot on"></div><div class="skill-dot on"></div><div class="skill-dot on"></div><div class="skill-dot"></div><div class="skill-dot"></div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🤖</div>
+        <h4>Claude / OpenAI API</h4>
+        <p>AI integration, streaming chatbots, prompt engineering, multi-agent systems</p>
+        <div class="skill-level">
+          <div class="skill-dot on purple"></div><div class="skill-dot on purple"></div><div class="skill-dot on purple"></div><div class="skill-dot"></div><div class="skill-dot"></div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔗</div>
+        <h4>LangChain / RAG</h4>
+        <p>Document Q&A pipelines, vector search, agent tools, retrieval-augmented generation</p>
+        <div class="skill-level">
+          <div class="skill-dot on orange"></div><div class="skill-dot on orange"></div><div class="skill-dot"></div><div class="skill-dot"></div><div class="skill-dot"></div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🐍</div>
+        <h4>Python</h4>
+        <p>Backend APIs, data pipelines, automation scripts, ML model serving</p>
+        <div class="skill-level">
+          <div class="skill-dot on blue"></div><div class="skill-dot on blue"></div><div class="skill-dot on blue"></div><div class="skill-dot on blue"></div><div class="skill-dot"></div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <h4>HTML / CSS / JS</h4>
+        <p>Pixel-perfect frontends, animations, responsive design, vanilla JS</p>
+        <div class="skill-level">
+          <div class="skill-dot on"></div><div class="skill-dot on"></div><div class="skill-dot on"></div><div class="skill-dot on"></div><div class="skill-dot"></div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🧠</div>
+        <h4>Hugging Face</h4>
+        <p>Model loading, inference, LoRA fine-tuning on custom datasets</p>
+        <div class="skill-level">
+          <div class="skill-dot on purple"></div><div class="skill-dot on purple"></div><div class="skill-dot"></div><div class="skill-dot"></div><div class="skill-dot"></div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎬</div>
+        <h4>Adobe Premiere / AE</h4>
+        <p>Professional video editing, motion graphics, lyrical & meditation videos</p>
+        <div class="skill-level">
+          <div class="skill-dot on orange"></div><div class="skill-dot on orange"></div><div class="skill-dot on orange"></div><div class="skill-dot on orange"></div><div class="skill-dot on orange"></div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🚀</div>
+        <h4>Deployment</h4>
+        <p>Vercel, Railway, Render, Hugging Face Spaces, GitHub Actions CI/CD</p>
+        <div class="skill-level">
+          <div class="skill-dot on blue"></div><div class="skill-dot on blue"></div><div class="skill-dot on blue"></div><div class="skill-dot"></div><div class="skill-dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">Portfolio</div>
+    <h2 class="section-title">Built & <em>Deployed</em></h2>
+    <div class="projects-grid">
+
+      <div class="project-card" onclick="window.open('https://whitesoulx.github.io/Portfolio/', '_blank')">
+        <div class="project-thumb thumb-1">
+          🛒
+          <span class="project-thumb-label tl-live">Live</span>
+        </div>
+        <div class="project-body">
+          <h3>Novara E-Commerce Platform</h3>
+          <p>Full-stack e-commerce site with product listing, cart system, and checkout flow. Built with HTML, CSS, JavaScript and PHP backend.</p>
+          <div class="project-tags">
+            <span class="ptag">PHP</span><span class="ptag">JavaScript</span><span class="ptag">MySQL</span><span class="ptag">E-Commerce</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-thumb thumb-2">
+          🎵
+          <span class="project-thumb-label tl-live">Live</span>
+        </div>
+        <div class="project-body">
+          <h3>Pani Entertainment</h3>
+          <p>Entertainment platform and YouTube channel for relaxation, lyrical, and meditation content. 3+ years of consistent video production.</p>
+          <div class="project-tags">
+            <span class="ptag">Adobe Premiere</span><span class="ptag">After Effects</span><span class="ptag">YouTube</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card coming-soon">
+        <div class="project-thumb thumb-3">
+          🤖
+          <span class="project-thumb-label tl-wip">Day 6 – WIP</span>
+        </div>
+        <div class="project-body">
+          <h3>AI Chatbot SaaS — Week 1 Project</h3>
+          <p>Multi-model AI chatbot with streaming responses, conversation history, and a clean SaaS dashboard. Claude + OpenAI APIs. Deploying Day 6.</p>
+          <div class="project-tags">
+            <span class="ptag">Next.js</span><span class="ptag">Claude API</span><span class="ptag">Vercel</span><span class="ptag">Tailwind</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card coming-soon">
+        <div class="project-thumb thumb-4">
+          📄
+          <span class="project-thumb-label tl-soon">Day 14</span>
+        </div>
+        <div class="project-body">
+          <h3>DocuMind — RAG Document Q&A</h3>
+          <p>Upload any PDF and chat with it. Powered by LangChain, vector embeddings, and Claude. Built during Week 2. Going live Day 14.</p>
+          <div class="project-tags">
+            <span class="ptag">LangChain</span><span class="ptag">Pinecone</span><span class="ptag">Python</span><span class="ptag">FastAPI</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FIVERR PLAN -->
+<section id="fiverr">
+  <div class="container">
+    <div class="section-label">Service Offering</div>
+    <h2 class="section-title">Fiverr <em>Launch</em> Plan</h2>
+    <div class="fiverr-grid">
+
+      <div class="fiverr-packages">
+        <div class="package-card">
+          <div class="package-header">
+            <h4>Starter</h4>
+            <div class="package-price">$150</div>
+          </div>
+          <div class="package-desc">AI chatbot integration on your existing website. Simple, fast, effective.</div>
+          <ul class="package-features">
+            <li>Custom AI chatbot (Claude or GPT)</li>
+            <li>Embed on existing site (any platform)</li>
+            <li>3 pages of integration</li>
+            <li>7-day delivery</li>
+            <li>3 revisions</li>
+          </ul>
+        </div>
+
+        <div class="package-card featured">
+          <div class="package-header">
+            <h4>Standard</h4>
+            <div class="package-price">$600</div>
+          </div>
+          <div class="package-desc">Full AI web app from scratch — 5 pages, AI-powered features, deployed live.</div>
+          <ul class="package-features">
+            <li>Full React / Next.js web application</li>
+            <li>AI API integration (Claude / OpenAI)</li>
+            <li>RAG / document Q&A if needed</li>
+            <li>Deployed to Vercel / Railway</li>
+            <li>14-day delivery · Unlimited revisions</li>
+          </ul>
+        </div>
+
+        <div class="package-card">
+          <div class="package-header">
+            <h4>Enterprise</h4>
+            <div class="package-price">$2,500</div>
+          </div>
+          <div class="package-desc">Complete AI-driven SaaS platform — 10 pages, fine-tuning, chatbot, desktop app.</div>
+          <ul class="package-features">
+            <li>Full-stack AI SaaS (10 pages)</li>
+            <li>AI model fine-tuning on your data</li>
+            <li>Chatbot + agent integration</li>
+            <li>Desktop app (Electron)</li>
+            <li>21-day delivery · 30-day support</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="fiverr-checklist">
+        <h3 class="checklist-title">Fiverr Setup Checklist</h3>
+        <div class="checklist-item">
+          <div class="ci-num">1</div>
+          <div class="ci-body">
+            <h5>Complete the 21-Day Sprint</h5>
+            <p>Finish all 3 deployed projects. Never list a service you can't confidently deliver. Credibility > speed.</p>
+          </div>
+        </div>
+        <div class="checklist-item">
+          <div class="ci-num">2</div>
+          <div class="ci-body">
+            <h5>Create a Fiverr Pro Profile</h5>
+            <p>Professional headshot, strong bio emphasizing AI skills, link to this portfolio and your live GitHub projects.</p>
+          </div>
+        </div>
+        <div class="checklist-item">
+          <div class="ci-num">3</div>
+          <div class="ci-body">
+            <h5>Record a 60-sec Gig Video</h5>
+            <p>Show your chatbot and RAG app live. Buyers convert 50% more with a video demo. No excuses — record it.</p>
+          </div>
+        </div>
+        <div class="checklist-item">
+          <div class="ci-num">4</div>
+          <div class="ci-body">
+            <h5>Start with Starter Gig Only</h5>
+            <p>Get your first 5 reviews on the $150 plan before listing the Enterprise. Reviews unlock trust for big orders.</p>
+          </div>
+        </div>
+        <div class="checklist-item">
+          <div class="ci-num">5</div>
+          <div class="ci-body">
+            <h5>Optimize Gig Title & Tags</h5>
+            <p>"Build AI chatbot SaaS web app with Claude and OpenAI" — include keywords buyers actually search.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Let's <em>Build</em><br>Something Together</h2>
+    <div class="contact-grid">
+      <div class="about-text">
+        <p>
+          I'm <strong>Prisom Halder</strong>, an AI developer and video editor based in <strong>Bangladesh</strong>. 
+          I'm currently on a 21-day sprint to become a full-stack AI SaaS developer — tracking every day publicly on GitHub.
+        </p>
+        <p>
+          My background is in frontend development, Python, and 3+ years of professional video editing. 
+          I bring a creative eye and technical depth to every project.
+        </p>
+        <p>
+          Available for <strong>freelance projects</strong>, <strong>AI integrations</strong>, and <strong>full SaaS builds</strong>. 
+          Best reached by email or WhatsApp.
+        </p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:prisomhalder2024@gmail.com" class="contact-link">
+          <div class="contact-link-icon">📧</div>
+          <div class="contact-link-body">
+            <h5>Email</h5>
+            <p>prisomhalder2024@gmail.com</p>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+        <a href="https://www.linkedin.com/in/prisom/" target="_blank" class="contact-link">
+          <div class="contact-link-icon">💼</div>
+          <div class="contact-link-body">
+            <h5>LinkedIn</h5>
+            <p>linkedin.com/in/prisom</p>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+        <a href="https://github.com/whitesoulx" target="_blank" class="contact-link">
+          <div class="contact-link-icon">🐙</div>
+          <div class="contact-link-body">
+            <h5>GitHub</h5>
+            <p>github.com/whitesoulx — Daily commits</p>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+        <a href="https://wa.me/8801601031910" target="_blank" class="contact-link">
+          <div class="contact-link-icon">💬</div>
+          <div class="contact-link-body">
+            <h5>WhatsApp</h5>
+            <p>+880 1601-031910</p>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="mono">© 2025 Prisom Halder — AI Developer</div>
+  <div style="display:flex;gap:24px">
+    <a href="https://github.com/whitesoulx" target="_blank" style="color:var(--muted);text-decoration:none;font-size:12px;">GitHub</a>
+    <a href="https://www.linkedin.com/in/prisom/" target="_blank" style="color:var(--muted);text-decoration:none;font-size:12px;">LinkedIn</a>
+    <span style="color:var(--muted);font-size:12px;" class="mono">Sprint Day: <span id="footer-day">1</span>/21</span>
+  </div>
+</footer>
+
+<script>
+/* ── ROADMAP DATA ── */
+const goals = [
+  "Learn React components, props, hooks",
+  "Master useState, useEffect, forms",
+  "Set up Next.js + API routes + SSR",
+  "Build first Claude API chatbot",
+  "Add streaming + system prompts",
+  "Deploy chatbot to Vercel 🚀",
+  "Review, polish, push to GitHub",
+  "LangChain chains, prompts, parsers",
+  "Set up Pinecone vector database",
+  "Build RAG PDF → embed → query",
+  "Build LangChain agent with tools",
+  "AI SaaS UI — dashboard + auth",
+  "Wrap app in Electron for desktop",
+  "Deploy full-stack AI app 🚀",
+  "Hugging Face — model inference",
+  "LoRA fine-tuning on custom data",
+  "Deploy fine-tuned model to HF Spaces",
+  "Enterprise SaaS — multi-tenant auth",
+  "Build Fiverr gig assets + demo video",
+  "Update portfolio with 3 live projects",
+  "🚀 Go live on Fiverr!"
+];
+
+/* ── LOCAL STORAGE FOR CHECKBOXES ── */
+function getChecks() {
+  try { return JSON.parse(localStorage.getItem('prisom_checks') || '{}'); } catch { return {}; }
+}
+function saveChecks(c) { localStorage.setItem('prisom_checks', JSON.stringify(c)); }
+
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  const li = el.closest('li');
+  li.classList.toggle('done', el.classList.contains('checked'));
+  const checks = getChecks();
+  const key = el.closest('ul').id + '_' + Array.from(el.closest('ul').querySelectorAll('.day-check')).indexOf(el);
+  checks[key] = el.classList.contains('checked');
+  saveChecks(checks);
+  updateProgress();
+}
+
+function restoreChecks() {
+  const checks = getChecks();
+  document.querySelectorAll('.day-list').forEach(ul => {
+    ul.querySelectorAll('.day-check').forEach((el, i) => {
+      const key = ul.id + '_' + i;
+      if (checks[key]) {
+        el.classList.add('checked');
+        el.closest('li').classList.add('done');
+      }
+    });
+  });
+}
+
+function updateProgress() {
+  const all = document.querySelectorAll('.day-check');
+  const done = document.querySelectorAll('.day-check.checked');
+  const pct = Math.round((done.length / all.length) * 100);
+
+  document.getElementById('overall-pct').textContent = pct + '%';
+  document.getElementById('op-fill').style.width = pct + '%';
+
+  /* Week-based skills progress */
+  const w1 = document.querySelectorAll('#week1-list .day-check.checked').length;
+  const w2 = document.querySelectorAll('#week2-list .day-check.checked').length;
+  const w3 = document.querySelectorAll('#week3-list .day-check.checked').length;
+
+  const p1 = Math.round((w1 / 7) * 100);
+  const p2 = Math.round(((w1 + w2 * 0.5) / 10.5) * 100);
+  const p3 = Math.round((w2 / 7) * 100);
+  const p4 = Math.round((w3 / 7) * 100);
+
+  document.getElementById('bar1').style.width = p1 + '%';
+  document.getElementById('pct1').textContent = p1 + '%';
+  document.getElementById('bar2').style.width = p2 + '%';
+  document.getElementById('pct2').textContent = p2 + '%';
+  document.getElementById('bar3').style.width = p3 + '%';
+  document.getElementById('pct3').textContent = p3 + '%';
+  document.getElementById('bar4').style.width = p4 + '%';
+  document.getElementById('pct4').textContent = p4 + '%';
+}
+
+/* ── CURRENT DAY TRACKER ── */
+function setCurrentDay() {
+  const startKey = 'prisom_sprint_start';
+  let start = localStorage.getItem(startKey);
+  if (!start) {
+    start = Date.now().toString();
+    localStorage.setItem(startKey, start);
+  }
+  const elapsed = Math.floor((Date.now() - parseInt(start)) / (1000 * 60 * 60 * 24));
+  const day = Math.min(Math.max(elapsed + 1, 1), 21);
+  document.getElementById('current-day').textContent = 'D-' + day;
+  document.getElementById('footer-day').textContent = day;
+  document.getElementById('today-goal').textContent = goals[day - 1] || 'Sprint Complete! 🎉';
+}
+
+/* ── NAV TOGGLE ── */
+function toggleNav() {
+  document.getElementById('main-nav').classList.toggle('mobile-nav-open');
+}
+
+/* ── INIT ── */
+restoreChecks();
+updateProgress();
+setCurrentDay();
+
+/* Trigger progress bars to animate in */
+setTimeout(() => { updateProgress(); }, 300);
+</script>
+
+</body>
+</html>
